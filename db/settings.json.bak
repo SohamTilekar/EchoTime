@@ -1,0 +1,11 @@
+{
+  "emailProvider": "gmail",
+  "senderEmail": "",
+  "appPassword": "",
+  "smtpHost": "smtp.gmail.com",
+  "smtpPort": 587,
+  "instagramHandle": "@echotime_app",
+  "instagramAccessToken": "",
+  "whatsappSenderNumber": "",
+  "whatsappWebhookUrl": ""
+}
