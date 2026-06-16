@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Capsule Journey — EchoTime</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- Translucent Navigation -->
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <span class="brand-icon">⌛</span>
+      <span class="brand-name">EchoTime</span>
+    </a>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <button id="btnSoundscape" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem; display: none;">
+        🔊 Play Ambient Soundscape
+      </button>
+    </div>
+  </nav>
+
+  <div class="container" style="max-width: 900px;">
+
+    <div id="loadingState" class="glass-card" style="text-align: center; padding: 60px;">
+      <div class="brand-icon" style="font-size: 3rem; margin-bottom: 20px;">⌛</div>
+      <h2>Retrieving Timeline Capsule...</h2>
+    </div>
+
+    <!-- Passcode Modal -->
+    <div id="passcodeSection" class="glass-card" style="display: none; text-align: center; max-width: 480px; margin: 40px auto;">
+      <div style="font-size: 3.5rem; margin-bottom: 16px;">🔐</div>
+      <h2 style="font-size: 1.8rem; margin-bottom: 12px; letter-spacing: -0.02em;">Passcode Required</h2>
+      <p style="color: var(--label-secondary); margin-bottom: 24px;">The sender placed a passcode lock on this memory vault.</p>
+
+      <div class="form-group">
+        <input type="password" id="passcodeInput" class="form-control" placeholder="Enter secret passcode" style="text-align: center; font-size: 1.2rem; letter-spacing: 2px;">
+      </div>
+      <button id="btnUnlockPasscode" class="btn btn-primary btn-block">Unlock Vault</button>
+    </div>
+
+    <!-- STATE A: TIMELINE & TEASERS JOURNEY VIEW -->
+    <div id="lockedState" class="glass-card" style="display: none;">
+      
+      <div style="text-align: center; margin-bottom: 30px;">
+        <div class="hero-badge">⏳ Memory Journey in Progress</div>
+        <h1 id="lockedTitle" class="hero-title" style="font-size: 2.6rem; margin-top: 10px;">Untitled Capsule</h1>
+        <p style="color: var(--label-secondary); font-size: 1.1rem;">From <strong id="lockedSender" style="color: var(--accent-primary);">Sender</strong></p>
+        <div id="lockedLocation" style="color: var(--label-tertiary); font-size: 0.9rem; margin-top: 4px;"></div>
+      </div>
+
+      <!-- Live Countdown Timer -->
+      <div style="display: flex; justify-content: center; gap: 14px; margin: 30px 0;">
+        <div style="background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border-rim-light); border-radius: var(--radius-md); padding: 18px 14px; min-width: 80px; text-align: center;">
+          <div id="cdDays" style="font-family: var(--font-mono); font-size: 2.2rem; font-weight: 700; color: var(--accent-primary);">00</div>
+          <div style="font-size: 0.75rem; color: var(--label-tertiary); text-transform: uppercase;">Days</div>
+        </div>
+        <div style="background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border-rim-light); border-radius: var(--radius-md); padding: 18px 14px; min-width: 80px; text-align: center;">
+          <div id="cdHours" style="font-family: var(--font-mono); font-size: 2.2rem; font-weight: 700; color: var(--accent-primary);">00</div>
+          <div style="font-size: 0.75rem; color: var(--label-tertiary); text-transform: uppercase;">Hours</div>
+        </div>
+        <div style="background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border-rim-light); border-radius: var(--radius-md); padding: 18px 14px; min-width: 80px; text-align: center;">
+          <div id="cdMins" style="font-family: var(--font-mono); font-size: 2.2rem; font-weight: 700; color: var(--accent-primary);">00</div>
+          <div style="font-size: 0.75rem; color: var(--label-tertiary); text-transform: uppercase;">Minutes</div>
+        </div>
+        <div style="background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border-rim-light); border-radius: var(--radius-md); padding: 18px 14px; min-width: 80px; text-align: center;">
+          <div id="cdSecs" style="font-family: var(--font-mono); font-size: 2.2rem; font-weight: 700; color: var(--accent-primary);">00</div>
+          <div style="font-size: 0.75rem; color: var(--label-tertiary); text-transform: uppercase;">Seconds</div>
+        </div>
+      </div>
+
+      <!-- Recipient Teaser Timeline Journey Map -->
+      <div style="margin-top: 40px;">
+        <h3 style="font-size: 1.4rem; margin-bottom: 20px; color: var(--label-primary); letter-spacing: -0.02em;">
+          📍 Teaser Timeline Milestones
+        </h3>
+        <div id="timelineContainer" style="display: flex; flex-direction: column; gap: 16px;"></div>
+      </div>
+
+      <!-- Social Shares -->
+      <div style="margin-top: 36px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <button onclick="copyCurrentLink()" class="btn btn-secondary">🔗 Copy Capsule Link</button>
+        <a id="btnShareWA" target="_blank" href="#" class="btn btn-secondary">💬 Share on WhatsApp</a>
+      </div>
+
+    </div>
+
+    <!-- STATE B: UNLOCKED MEMORY VAULT VIEW -->
+    <div id="unlockedState" class="glass-card" style="display: none;">
+      
+      <div style="text-align: center; margin-bottom: 30px;">
+        <div class="hero-badge" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #34d399;">
+          ✨ Time Capsule Unsealed!
+        </div>
+
+        <!-- Physical 1:1 Interactive Wax Seal Stamp -->
+        <div class="wax-seal-wrapper" id="waxSealWrapper">
+          <div class="wax-seal" id="interactiveWaxSeal">🔒</div>
+          <p style="font-size: 0.85rem; color: var(--label-secondary); margin-top: 12px;">Press & Drag or Click the Wax Seal to Unseal!</p>
+        </div>
+
+        <h1 id="unlockedTitle" class="hero-title" style="font-size: 2.8rem; margin-top: 10px;">Memory Vault</h1>
+        <p style="color: var(--label-secondary);">Preserved by <strong id="unlockedSender" style="color: var(--accent-primary);">Sender</strong></p>
+        <div id="unlockedLocation" style="color: var(--label-tertiary); font-size: 0.9rem; margin-top: 4px;"></div>
+      </div>
+
+      <!-- Memory Content Container (Fades in after unsealing) -->
+      <div id="unsealedContentArea">
+        
+        <!-- Letter Reader -->
+        <div id="letterSection" style="display: none; margin-bottom: 36px;">
+          <h3 style="font-size: 1.5rem; margin-bottom: 16px; letter-spacing: -0.02em;">📜 Letter From The Past</h3>
+          <div id="letterBody" style="background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border-rim-light); border-left: 5px solid var(--accent-primary); border-radius: var(--radius-lg); padding: 32px; font-size: 1.15rem; line-height: 1.8; white-space: pre-wrap; color: #f1f5f9;"></div>
+        </div>
+
+        <!-- Future Predictions Reveal -->
+        <div id="predictionsSection" style="display: none; margin-bottom: 36px;">
+          <h3 style="font-size: 1.5rem; margin-bottom: 16px; letter-spacing: -0.02em;">🔮 Future Predictions & Time Polls</h3>
+          <div id="predictionsGrid" style="display: flex; flex-direction: column; gap: 14px;"></div>
+        </div>
+
+        <!-- Embeds -->
+        <div id="spotifySection" style="display: none; margin-bottom: 24px; border-radius: var(--radius-lg); overflow: hidden;">
+          <iframe id="spotifyIframe" height="152" style="width: 100%; border: none;" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </div>
+        <div id="youtubeSection" style="display: none; margin-bottom: 36px; border-radius: var(--radius-lg); overflow: hidden;">
+          <iframe id="youtubeIframe" height="420" style="width: 100%; border: none;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <!-- Photo & Media Gallery Grid -->
+        <div id="mediaSection" style="display: none; margin-bottom: 36px;">
+          <h3 style="font-size: 1.5rem; margin-bottom: 20px; letter-spacing: -0.02em;">📸 Keepsakes & Media Vault</h3>
+          <div class="file-preview-grid" id="galleryGrid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;"></div>
+        </div>
+
+        <!-- Download & Seal Action Buttons -->
+        <div style="margin-top: 40px; text-align: center; border-top: 1px solid var(--border-rim-subtle); padding-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 16px;">
+          
+          <div id="sealStatusBanner" style="display: none; width: 100%; max-width: 550px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; padding: 16px; border-radius: var(--radius-md); font-size: 0.95rem;">
+            🔒 <strong>Capsule Sealed!</strong> This memory vault is scheduled for permanent deletion on <span id="sealDeleteTime"></span> (in 2 days).
+          </div>
+
+          <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
+            <button id="btnSealCapsule" class="btn btn-secondary" style="font-size: 1.05rem; padding: 18px 32px; border-color: rgba(239, 68, 68, 0.5); color: #fca5a5;">
+              🔒 Seal Capsule (Delete in 2 Days)
+            </button>
+            
+            <a id="btnDownloadZip" href="#" class="btn btn-primary" style="font-size: 1.05rem; padding: 18px 40px;">
+              ⬇️ Download All Memories (.ZIP Archive)
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="/js/apple-physics.js"></script>
+  <script src="/js/capsule.js"></script>
+</body>
+</html>
