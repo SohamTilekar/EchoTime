@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EchoTime — Preserving Digital Memories</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⌛</text></svg>">
+</head>
+<body>
+
+  <!-- Translucent Top Navigation -->
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <span class="brand-icon">⌛</span>
+      <span class="brand-name">EchoTime</span>
+    </a>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <a href="#creator" class="btn btn-primary" style="padding: 8px 18px; font-size: 0.85rem;">Create Capsule</a>
+    </div>
+  </nav>
+
+  <div class="container" id="creator">
+    
+    <header class="hero">
+      <div class="hero-badge">✨ Fluid Digital Time Capsule</div>
+      <h1 class="hero-title">Craft an Unforgettable<br>Time Capsule Story.</h1>
+      <p class="hero-subtitle">Preserve memories with multi-channel recipient dispatches (Email, WhatsApp, IG DM), timeline teaser clues, predictions, and ambient soundscapes.</p>
+    </header>
+
+    <!-- Story Presets Carousel -->
+    <div style="margin-bottom: 30px;">
+      <p style="font-size: 0.8rem; font-weight: 700; color: var(--label-tertiary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; text-align: center;">⚡ Start with a Story Template:</p>
+      <div class="preset-carousel">
+        <button type="button" class="preset-chip" data-preset="future_self">👤 Letter to Future Self</button>
+        <button type="button" class="preset-chip" data-preset="birthday">🎂 Birthday Gift Vault</button>
+        <button type="button" class="preset-chip" data-preset="love">💖 Love Letter / Anniversary</button>
+        <button type="button" class="preset-chip" data-preset="graduation">🎓 Graduation Memories</button>
+        <button type="button" class="preset-chip" data-preset="travel">✈️ Travel & Adventure</button>
+      </div>
+    </div>
+
+    <!-- Wizard Card -->
+    <main class="glass-card">
+      
+      <!-- Segmented Progress Bar -->
+      <div class="segmented-progress">
+        <div class="segment-item active" data-step="1">1. Overview</div>
+        <div class="segment-item" data-step="2">2. Recipients</div>
+        <div class="segment-item" data-step="3">3. Memories</div>
+        <div class="segment-item" data-step="4">4. Predictions</div>
+        <div class="segment-item" data-step="5">5. Seal</div>
+      </div>
+
+      <form id="capsuleForm" enctype="multipart/form-data">
+        
+        <!-- STEP 1: Overview -->
+        <div class="wizard-pane active" id="pane1">
+          <div class="form-group">
+            <label class="form-label">Time Capsule Title</label>
+            <input type="text" id="title" class="form-control" placeholder="e.g. Summer Roadtrip 2026 / Secret Birthday Vault" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Creator Name</label>
+              <input type="text" id="senderName" class="form-control" placeholder="e.g. Alex / Secret Admirer" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Creator Email (For Management Hub & Receipt Email)</label>
+              <input type="text" id="senderContact" class="form-control" placeholder="creator@email.com" required>
+            </div>
+          </div>
+
+          <div style="background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border-rim-subtle); border-radius: var(--radius-md); padding: 20px; margin-top: 10px;">
+            <label class="form-label" style="color: var(--accent-primary); margin-bottom: 12px;">🕵️ Identity & Anonymity Settings</label>
+
+            <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--label-primary); font-weight: 600; margin-bottom: 10px;">
+              <input type="checkbox" id="hideSenderUntilUnlock" style="width: 20px; height: 20px; accent-color: var(--accent-primary);">
+              Hide Identity during teaser phase (Revealed on final unlock date)
+            </label>
+
+            <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--label-primary); font-weight: 700;">
+              <input type="checkbox" id="foreverAnonymous" style="width: 20px; height: 20px; accent-color: #ef4444;">
+              🕵️ STAY FOREVER ANONYMOUS! (Identity remains 100% secret even after unlock)
+            </label>
+          </div>
+        </div>
+
+        <!-- STEP 2: Recipients -->
+        <div class="wizard-pane" id="pane2" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">👥 Add Recipients (With Multiple Contact Channels)</label>
+            <p style="color: var(--label-secondary); font-size: 0.9rem; margin-bottom: 16px;">Attach Email, WhatsApp, AND Instagram handle for a single person so they get notified everywhere!</p>
+
+            <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-rim-subtle); border-radius: var(--radius-md); padding: 20px;">
+              <div class="form-group">
+                <input type="text" id="recipNameInput" class="form-control" placeholder="Recipient Name (e.g. Sarah)">
+              </div>
+
+              <div class="form-row">
+                <input type="text" id="recipEmailInput" class="form-control" placeholder="📧 Email Address (Optional)">
+                <input type="text" id="recipPhoneInput" class="form-control" placeholder="💬 WhatsApp / Phone (Optional)">
+                <input type="text" id="recipIgInput" class="form-control" placeholder="📸 Instagram Handle (Optional)">
+              </div>
+
+              <button type="button" id="btnAddRecipient" class="btn btn-secondary" style="margin-top: 14px; width: 100%;">+ Add Recipient with Contacts</button>
+
+              <div id="recipientPillList" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Memories -->
+        <div class="wizard-pane" id="pane3" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">📜 Written Letter or Memory Story</label>
+            <textarea id="letter" class="form-control" placeholder="Write your letter, stories, predictions, or thoughts for the future..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">📍 Memory Location Tag (Optional)</label>
+              <input type="text" id="location" class="form-control" placeholder="e.g. Tokyo, Japan / Venice Beach">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">🎶 Unsealing Ceremony Ambient Soundscape</label>
+              <select id="soundscape" class="form-control">
+                <option value="none">🔇 No Soundscape</option>
+                <option value="starlight">✨ Celestial Starlight Synth</option>
+                <option value="lofi_rain">🌧️ Lofi Coffee & Rain</option>
+                <option value="piano">🎹 Nostalgic Piano Elegance</option>
+                <option value="vinyl">📻 Vintage Vinyl Crackle</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">📸 Memory Media Uploads (Photos, Videos, Audio)</label>
+            <div class="dropzone" id="dropzone">
+              <div style="font-size: 3rem; margin-bottom: 10px;">📁</div>
+              <p><strong>Click to browse files</strong> or drag & drop</p>
+              <input type="file" id="fileInput" name="files" multiple accept="image/*,video/*,audio/*" style="display: none;">
+            </div>
+            <div class="file-preview-grid" id="filePreviewGrid"></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">🎵 Spotify Link (Optional)</label>
+              <input type="url" id="spotifyUrl" class="form-control" placeholder="https://open.spotify.com/track/...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">🎬 YouTube Video Link (Optional)</label>
+              <input type="url" id="youtubeUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=...">
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Predictions -->
+        <div class="wizard-pane" id="pane4" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">🔮 Future Predictions & Polls (Optional)</label>
+            <p style="color: var(--label-secondary); font-size: 0.9rem; margin-bottom: 16px;">Add fun predictions! Recipient can guess what you wrote before unsealing.</p>
+
+            <div class="form-row" style="margin-bottom: 12px;">
+              <input type="text" id="predQuestion" class="form-control" placeholder="Prediction Question (e.g. Will Sarah be living in NYC?)">
+              <input type="text" id="predAnswer" class="form-control" placeholder="Your Prediction / Answer">
+              <button type="button" id="btnAddPrediction" class="btn btn-secondary" style="padding: 12px 20px;">+ Add Question</button>
+            </div>
+
+            <div id="predictionsList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+          </div>
+        </div>
+
+        <!-- STEP 5: Teasers & Final Seal -->
+        <div class="wizard-pane" id="pane5" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">💡 Timeline Teasers (Clues Unlocked Before Final Date)</label>
+            <p style="color: var(--label-secondary); font-size: 0.88rem; margin-bottom: 14px;">Schedule teaser clues that unlock on intermediate dates to build anticipation!</p>
+
+            <div id="visualTimelineBar" style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-rim-light); border-radius: var(--radius-md); padding: 18px; margin-bottom: 20px;"></div>
+
+            <button type="button" id="btnAddTeaserNode" class="btn btn-secondary" style="margin-bottom: 16px;">
+              ➕ Add Teaser Milestone
+            </button>
+
+            <div id="teaserCardsList" style="display: flex; flex-direction: column; gap: 14px;"></div>
+          </div>
+
+          <div class="form-row" style="margin-top: 30px;">
+            <div class="form-group">
+              <label class="form-label">📅 Grand Unlock Date & Time</label>
+              <input type="datetime-local" id="unlockDate" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">🔐 Passcode Lock (Optional)</label>
+              <input type="text" id="passcode" class="form-control" placeholder="Secret passcode">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--label-primary);">
+              <input type="checkbox" id="notifyImmediately" checked style="width: 20px; height: 20px; accent-color: var(--accent-primary);">
+              Send initial notification link immediately to all recipients
+            </label>
+          </div>
+
+          <div style="margin-top: 36px;">
+            <button type="submit" class="btn btn-primary btn-block" style="font-size: 1.15rem; padding: 20px;">
+              <span>✨ Seal & Launch Time Capsule</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Wizard Navigation -->
+        <div style="display: flex; justify-content: space-between; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border-rim-subtle);">
+          <button type="button" class="btn btn-secondary" id="prevBtn" style="visibility: hidden;">← Back</button>
+          <button type="button" class="btn btn-primary" id="nextBtn">Next Step →</button>
+        </div>
+
+      </form>
+    </main>
+
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-content">
+      <div style="font-size: 3.5rem; text-align: center; margin-bottom: 12px;">🎉</div>
+      <h2 style="text-align: center; font-size: 2rem; margin-bottom: 8px; letter-spacing: -0.02em;">Time Capsule Sealed!</h2>
+      <p style="text-align: center; color: var(--label-secondary); margin-bottom: 24px;">Your timeline capsule has been scheduled for multi-channel dispatches.</p>
+
+      <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-rim-light); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px;">
+        <label class="form-label" style="color: var(--accent-primary);">🔗 Recipient Shareable Link:</label>
+        <div style="display: flex; gap: 10px; margin-top: 8px; margin-bottom: 20px;">
+          <input type="text" id="resRecipientLink" class="form-control" readonly>
+          <button class="btn btn-secondary" onclick="copyInput('resRecipientLink')">Copy</button>
+        </div>
+
+        <label class="form-label" style="color: var(--accent-indigo);">🔑 Creator Control Hub Link:</label>
+        <div style="display: flex; gap: 10px; margin-top: 8px; margin-bottom: 20px;">
+          <input type="text" id="resCreatorLink" class="form-control" readonly>
+          <button class="btn btn-secondary" onclick="copyInput('resCreatorLink')">Copy</button>
+        </div>
+
+        <div id="mailPreviewContainer" style="display: none; padding-top: 14px; border-top: 1px dashed var(--border-rim-subtle);">
+          <label class="form-label" style="color: #34d399;">📧 Dispatched Email Inbox Preview (Click to View Sent Email):</label>
+          <a id="btnMailPreview" href="#" target="_blank" class="btn btn-secondary" style="width: 100%; margin-top: 6px; font-size: 0.9rem;">
+            ✉️ Open Sent Email Preview
+          </a>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 14px;">
+        <a id="btnTestRecipient" href="#" class="btn btn-primary" style="flex: 1;">View Recipient Experience</a>
+        <a id="btnTestManager" href="#" class="btn btn-secondary" style="flex: 1;">Open Creator Hub</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/apple-physics.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
