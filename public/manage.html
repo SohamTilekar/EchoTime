@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Control Hub - EchoTime</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <span class="brand-icon">⌛</span>
+      <span class="brand-name">EchoTime</span>
+    </a>
+    <div style="display: flex; gap: 12px;">
+      <span class="hero-pill" style="margin: 0;">🔑 Creator Control Hub</span>
+    </div>
+  </nav>
+
+  <div class="container" style="max-width: 900px;">
+
+    <div id="loadingState" class="glass-card" style="text-align: center; padding: 60px;">
+      <div class="brand-icon" style="font-size: 3rem; margin-bottom: 20px;">⌛</div>
+      <h2>Loading Management Hub...</h2>
+    </div>
+
+    <div id="manageCard" class="glass-card" style="display: none;">
+      
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--border-glass); padding-bottom: 20px;">
+        <div>
+          <span class="node-badge" id="statusBadge">LOCKED</span>
+          <h1 id="mgrTitle" class="hero-title" style="font-size: 2.2rem; margin-top: 8px; margin-bottom: 4px;">Capsule Title</h1>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Created: <span id="mgrCreated"></span> | Recipients: <strong id="mgrRecipientsCount" style="color: var(--text-main);">0 people</strong></p>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+          <button id="btnForceUnlock" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">⚡ Force Unlock Now</button>
+          <button id="btnTerminate" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.9rem; border-color: #ef4444; color: #fca5a5;">🗑️ Terminate</button>
+        </div>
+      </div>
+
+      <!-- Links Box -->
+      <div style="background: rgba(8, 12, 26, 0.8); border: 1px solid var(--border-glass); border-radius: 14px; padding: 20px; margin-bottom: 30px;">
+        <label class="form-label" style="color: var(--primary-amber);">🔗 Recipient Shareable Timeline Link:</label>
+        <div class="link-box">
+          <input type="text" id="mgrRecipientLink" class="form-control" readonly>
+          <button class="btn btn-secondary" onclick="copyInput('mgrRecipientLink')">Copy</button>
+          <a id="btnOpenPublic" href="#" target="_blank" class="btn btn-primary">Open View</a>
+        </div>
+      </div>
+
+      <!-- Edit Form -->
+      <form id="editForm" enctype="multipart/form-data">
+        <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 20px;">✏️ Edit Capsule & Timeline</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Capsule Title</label>
+            <input type="text" id="editTitle" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Grand Unlock Date & Time</label>
+            <input type="datetime-local" id="editUnlockDate" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Letter / Written Memories</label>
+          <textarea id="editLetter" class="form-control" rows="5"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Spotify Link</label>
+            <input type="url" id="editSpotifyUrl" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">YouTube Link</label>
+            <input type="url" id="editYoutubeUrl" class="form-control">
+          </div>
+        <!-- Teasers & Timeline Editing Section -->
+        <div style="margin-top: 30px; margin-bottom: 24px; background: rgba(8, 12, 26, 0.6); border: 1px solid var(--border-glass); border-radius: 14px; padding: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h4 style="font-size: 1.2rem; margin: 0; color: var(--primary-amber);">📍 Teaser & Timeline Milestones</h4>
+            <button type="button" id="btnAddTeaser" class="btn btn-secondary" style="font-size: 0.85rem; padding: 6px 14px;">➕ Add Teaser Milestone</button>
+          </div>
+          <div id="editTeasersList" style="display: flex; flex-direction: column; gap: 14px;"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Manage Uploaded Media Files</label>
+          <div class="file-preview-grid" id="existingMediaGrid"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">➕ Upload Additional Media Files</label>
+          <input type="file" id="editNewFiles" class="form-control" multiple accept="image/*,video/*,audio/*">
+        </div>
+
+        <div style="margin-top: 30px;">
+          <button type="submit" class="btn btn-primary btn-block" style="padding: 18px;">
+            💾 Save Changes
+          </button>
+        </div>
+      </form>
+
+      <!-- Notification Activity Logs -->
+      <div style="margin-top: 40px; border-top: 1px solid var(--border-glass); padding-top: 30px;">
+        <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 20px;">📬 Multi-Recipient Delivery Logs</h3>
+        <div id="logsContainer"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="/js/manage.js"></script>
+</body>
+</html>
