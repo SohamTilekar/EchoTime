@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EchoTime - Documentation & Developer Guide</title>
+  <meta name="description" content="Official documentation for EchoTime - Enterprise-Grade Digital Time Capsule & Memory Vault System.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header Navbar -->
+  <header class="top-nav">
+    <div class="nav-brand">
+      <span class="logo-icon">⏳</span>
+      <span class="logo-text">EchoTime Docs</span>
+      <span class="version-badge">v1.0.0</span>
+    </div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="docSearch" placeholder="Search API, Docker, Environment, FAQ...">
+    </div>
+    <div class="nav-links">
+      <a href="https://github.com/echotime/EchoTime" target="_blank" class="github-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        <span>GitHub Repo</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Container Layout -->
+  <div class="layout-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="section-title">Getting Started</div>
+          <a href="#overview" class="nav-item active">Overview & Features</a>
+          <a href="#architecture" class="nav-item">System Architecture</a>
+          <a href="#quickstart" class="nav-item">Quickstart Guide</a>
+        </div>
+        <div class="nav-section">
+          <div class="section-title">Deployment</div>
+          <a href="#docker" class="nav-item">Docker & Docker Compose</a>
+          <a href="#environment" class="nav-item">Environment Variables</a>
+          <a href="#production" class="nav-item">Production Hardening</a>
+        </div>
+        <div class="nav-section">
+          <div class="section-title">API Reference</div>
+          <a href="#api-overview" class="nav-item">REST API Overview</a>
+          <a href="#api-capsules" class="nav-item">Capsule Management</a>
+          <a href="#api-sse" class="nav-item">Real-Time Events (SSE)</a>
+          <a href="#api-health" class="nav-item">Health Telemetry</a>
+        </div>
+        <div class="nav-section">
+          <div class="section-title">Community</div>
+          <a href="#contributing" class="nav-item">Contributing & Testing</a>
+          <a href="#faq" class="nav-item">Frequently Asked Questions</a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Section: Overview -->
+      <section id="overview" class="doc-section">
+        <h1>⏳ EchoTime Developer & Operator Guide</h1>
+        <p class="lead-text">
+          EchoTime is an enterprise-grade digital time capsule and memory vault platform. It empowers users to seal messages, multi-media files, future predictions, and teasers behind time locks, password protections, and multi-channel notification dispatchers.
+        </p>
+
+        <div class="feature-cards-grid">
+          <div class="f-card">
+            <div class="f-icon">🔒</div>
+            <h3>Time-Locked Security</h3>
+            <p>Sealed until exact unlock timestamps with optional password protection and management token authentication.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">📦</div>
+            <h3>Multi-Media Vault</h3>
+            <p>Attach videos, audio, images, PDFs, Spotify playlists, and YouTube clips up to 100MB per file with single-click ZIP exports.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">🎯</div>
+            <h3>Gamified Predictions</h3>
+            <p>Interactive questionnaires allowing recipients to guess future outcomes before the vault is opened.</p>
+          </div>
+          <div class="f-card">
+            <div class="f-icon">⚡</div>
+            <h3>Dual Queue Scheduler</h3>
+            <p>High-concurrency BullMQ background worker engine with Redis integration and seamless automatic in-memory fallback.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Architecture -->
+      <section id="architecture" class="doc-section">
+        <h2>🏗️ System Architecture</h2>
+        <p>EchoTime uses a lightweight, high-performance architecture built on Express.js, SQLite (WAL mode), BullMQ/Redis, Server-Sent Events (SSE), and Vanilla JS.</p>
+
+        <div class="architecture-box">
+          <pre class="diagram">
++-----------------------------------------------------------------------+
+|                             CLIENT LAYER                              |
+|   HTML5 + Vanilla JS | CSS Glassmorphism UI | Server-Sent Events (SSE) |
++-----------------------------------------------------------------------+
+                                    |
+                                HTTP / SSE
+                                    v
++-----------------------------------------------------------------------+
+|                           EXPRESS API SERVER                          |
+|   /api/capsules | /api/health | SSE Broadcasts | Multer Uploads       |
++-----------------------------------------------------------------------+
+            |                                           |
+            v                                           v
++-----------------------+                   +-----------------------+
+|  SQLITE DB (WAL MODE) |                   | DUAL QUEUE SCHEDULER  |
+|  capsules, media,     |                   | BullMQ + Redis        |
+|  teasers, predictions |                   | (Fallback In-Memory)  |
++-----------------------+                   +-----------------------+
+          </pre>
+        </div>
+      </section>
+
+      <!-- Section: Quickstart -->
+      <section id="quickstart" class="doc-section">
+        <h2>🚀 Quickstart Guide</h2>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Bash</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code># 1. Clone the repository
+git clone https://github.com/echotime/EchoTime.git
+cd EchoTime
+
+# 2. Install dependencies
+npm install
+
+# 3. Create environment file
+cp .env.example .env
+
+# 4. Launch development server
+npm run dev
+
+# App running at http://localhost:3000</code></pre>
+        </div>
+      </section>
+
+      <!-- Section: Docker -->
+      <section id="docker" class="doc-section">
+        <h2>🐳 Docker & Docker Compose Setup</h2>
+        <p>EchoTime provides production-optimized multi-stage Docker builds based on Node 20 Alpine with non-root security contexts.</p>
+
+        <h3>Building & Running with Docker Compose</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Docker Compose</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code># Start EchoTime App + Redis background queue
+docker-compose up -d --build
+
+# View container logs
+docker-compose logs -f app
+
+# Stop containers
+docker-compose down</code></pre>
+        </div>
+
+        <h3>Standalone Docker Run</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span>Bash</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          </div>
+          <pre><code>docker build -t echotime:latest .
+docker run -d -p 3000:3000 --name echotime-app echotime:latest</code></pre>
+        </div>
+      </section>
+
+      <!-- Section: Environment -->
+      <section id="environment" class="doc-section">
+        <h2>⚙️ Environment Variables Reference</h2>
+        <table class="config-table">
+          <thead>
+            <tr>
+              <th>Variable</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>PORT</code></td>
+              <td><code>3000</code></td>
+              <td>Server listening port</td>
+            </tr>
+            <tr>
+              <td><code>NODE_ENV</code></td>
+              <td><code>development</code></td>
+              <td>Environment mode (<code>development</code> / <code>production</code>)</td>
+            </tr>
+            <tr>
+              <td><code>EMAIL_PROVIDER</code></td>
+              <td><code>ethereal</code></td>
+              <td>Email transporter (<code>gmail</code>, <code>smtp</code>, <code>ethereal</code>, <code>none</code>)</td>
+            </tr>
+            <tr>
+              <td><code>SENDER_EMAIL</code></td>
+              <td><code>""</code></td>
+              <td>Sender email address for notifications</td>
+            </tr>
+            <tr>
+              <td><code>APP_PASSWORD</code></td>
+              <td><code>""</code></td>
+              <td>SMTP or Gmail App Password</td>
+            </tr>
+            <tr>
+              <td><code>REDIS_HOST</code></td>
+              <td><code>127.0.0.1</code></td>
+              <td>Redis host for BullMQ background queue</td>
+            </tr>
+            <tr>
+              <td><code>REDIS_PORT</code></td>
+              <td><code>6379</code></td>
+              <td>Redis server port</td>
+            </tr>
+            <tr>
+              <td><code>USE_REDIS</code></td>
+              <td><code>true</code></td>
+              <td>Set to <code>false</code> to bypass Redis and force in-memory timer mode</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section: API Reference -->
+      <section id="api-overview" class="doc-section">
+        <h2>📡 REST API Reference</h2>
+        <p>All API requests accept and return JSON format (except multi-part upload endpoints).</p>
+
+        <div class="api-card">
+          <div class="api-endpoint get">
+            <span class="method">GET</span>
+            <span class="path">/api/health</span>
+          </div>
+          <p>Returns health telemetry, uptime, database connectivity status, and system memory usage.</p>
+          <div class="code-block">
+            <pre><code>curl http://localhost:3000/api/health
+
+# Response 200 OK:
+{
+  "status": "healthy",
+  "service": "EchoTime Digital Time Capsule",
+  "version": "1.0.0",
+  "uptime": 142.5,
+  "timestamp": "2026-08-11T07:30:00.000Z",
+  "database": "ok"
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="api-card">
+          <div class="api-endpoint post">
+            <span class="method">POST</span>
+            <span class="path">/api/capsules</span>
+          </div>
+          <p>Creates and seals a new time capsule with multi-part attachments, teasers, and future predictions.</p>
+        </div>
+
+        <div class="api-card">
+          <div class="api-endpoint get">
+            <span class="method">GET</span>
+            <span class="path">/api/capsules/:id</span>
+          </div>
+          <p>Fetches public capsule details. Locked capsules withhold letter content and media URLs until unlock timestamp.</p>
+        </div>
+
+        <div class="api-card">
+          <div class="api-endpoint get">
+            <span class="method">GET</span>
+            <span class="path">/api/capsules/:id/export</span>
+          </div>
+          <p>Generates and downloads a complete ZIP archive bundle of an unlocked capsule.</p>
+        </div>
+      </section>
+
+      <!-- Section: FAQ -->
+      <section id="faq" class="doc-section">
+        <h2>❓ Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h4>Q: Is Redis mandatory for running EchoTime?</h4>
+          <p>No. If Redis is unavailable or offline, EchoTime automatically falls back to an internal in-memory timer scheduler without crashing.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Q: How are database backups handled?</h4>
+          <p>EchoTime uses SQLite in Write-Ahead Logging (WAL) mode (`db/echotime.db`). You can copy `echotime.db` or create volume snapshots at any time.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Q: Can I deploy EchoTime behind Nginx or Cloudflare?</h4>
+          <p>Yes. Set standard reverse proxy headers (`X-Forwarded-For`, `X-Forwarded-Proto`) and enable SSE buffering options (`proxy_set_header Connection ''; proxy_http_version 1.1; chunked_transfer_encoding off;`).</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 EchoTime Community. Released under the MIT License.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
