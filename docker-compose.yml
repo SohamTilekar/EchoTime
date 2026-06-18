@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: echotime-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - EMAIL_PROVIDER=ethereal
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    volumes:
+      - echotime-db:/app/db
+      - echotime-uploads:/app/uploads
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - echotime-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    container_name: echotime-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - echotime-redis-data:/data
+    networks:
+      - echotime-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  echotime-db:
+    driver: local
+  echotime-uploads:
+    driver: local
+  echotime-redis-data:
+    driver: local
+
+networks:
+  echotime-network:
+    driver: bridge
