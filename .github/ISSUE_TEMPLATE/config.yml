@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Documentation & FAQ
+    url: https://echotime.github.io/EchoTime/
+    about: Read our documentation portal, deployment guide, and FAQs.
+  - name: 🔒 Security Vulnerability Report
+    url: https://github.com/echotime/EchoTime/blob/master/SECURITY.md
+    about: Please report security vulnerabilities privately according to SECURITY.md.
