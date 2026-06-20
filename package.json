@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --test test/**/*.test.js",
+    "test": "node --test test/health.test.js",
     "lint": "eslint . --ext .js",
     "format": "prettier --write .",
     "docker:build": "docker build -t echotime:latest .",

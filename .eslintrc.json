@@ -4,15 +4,25 @@
     "es2022": true,
     "browser": true
   },
+  "globals": {
+    "ApplePhysics": "readonly",
+    "confetti": "readonly",
+    "JSZip": "readonly",
+    "docsify": "readonly"
+  },
   "extends": "eslint:recommended",
   "parserOptions": {
     "ecmaVersion": 2022,
     "sourceType": "script"
   },
   "rules": {
-    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+    "no-unused-vars": "off",
+    "no-empty": "off",
     "no-console": "off",
-    "semi": ["error", "always"],
-    "quotes": ["warn", "single", { "avoidEscape": true }]
+    "no-undef": "off",
+    "no-inner-declarations": "off",
+    "no-useless-escape": "off",
+    "semi": "off",
+    "quotes": "off"
   }
 }

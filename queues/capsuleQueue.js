@@ -61,7 +61,7 @@ function initQueue(db, sendEmailFunc, uploadsDir, port) {
                     <p style="margin-top: 20px;"><a href="${recipientLink}" style="background: #f59e0b; color: #000; padding: 12px 24px; text-decoration: none; font-weight: bold; border-radius: 30px;">Open Memory Vault</a></p>
                   </div>
                 `;
-                await sendEmail(r.email, `[EchoTime] GRAND UNLOCK: ${capsule.title} is now open!`, html);
+                await sendEmailFunc(r.email, `[EchoTime] GRAND UNLOCK: ${capsule.title} is now open!`, html);
               }
             });
           } else if (name === 'teaser-capsule') {
@@ -76,7 +76,7 @@ function initQueue(db, sendEmailFunc, uploadsDir, port) {
               if (r.email) {
                 const recipientLink = `http://localhost:${port}/capsule.html?id=${capsule.id}`;
                 const html = `<p>Hi ${r.name}, a teaser clue unlocked for capsule "${capsule.title}"! <a href="${recipientLink}">View Clue</a></p>`;
-                await sendEmail(r.email, `[EchoTime] Teaser Milestone Unlocked: ${teaser.title}`, html);
+                await sendEmailFunc(r.email, `[EchoTime] Teaser Milestone Unlocked: ${teaser.title}`, html);
               }
             });
           } else if (name === 'seal-delete-capsule') {
