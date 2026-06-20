@@ -16,6 +16,7 @@
       <span class="brand-name">EchoTime</span>
     </a>
     <div style="display: flex; gap: 10px; align-items: center;">
+      <button type="button" id="btnMyVaults" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.85rem;">📜 My Vaults</button>
       <a href="#creator" class="btn btn-primary" style="padding: 8px 18px; font-size: 0.85rem;">Create Capsule</a>
     </div>
   </nav>
@@ -126,13 +127,16 @@
 
             <div class="form-group">
               <label class="form-label">🎶 Unsealing Ceremony Ambient Soundscape</label>
-              <select id="soundscape" class="form-control">
-                <option value="none">🔇 No Soundscape</option>
-                <option value="starlight">✨ Celestial Starlight Synth</option>
-                <option value="lofi_rain">🌧️ Lofi Coffee & Rain</option>
-                <option value="piano">🎹 Nostalgic Piano Elegance</option>
-                <option value="vinyl">📻 Vintage Vinyl Crackle</option>
-              </select>
+              <div style="display: flex; gap: 8px;">
+                <select id="soundscape" class="form-control" style="flex: 1;">
+                  <option value="none">🔇 No Soundscape</option>
+                  <option value="starlight">✨ Celestial Starlight Synth</option>
+                  <option value="lofi_rain">🌧️ Lofi Coffee & Rain</option>
+                  <option value="piano">🎹 Nostalgic Piano Elegance</option>
+                  <option value="vinyl">📻 Vintage Vinyl Crackle</option>
+                </select>
+                <button type="button" id="btnAuditionSoundscape" class="btn btn-secondary" style="padding: 0 14px; font-size: 0.85rem; white-space: nowrap;">▶️ Audition</button>
+              </div>
             </div>
           </div>
 
@@ -216,9 +220,12 @@
         </div>
 
         <!-- Wizard Navigation -->
-        <div style="display: flex; justify-content: space-between; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border-rim-subtle);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border-rim-subtle);">
           <button type="button" class="btn btn-secondary" id="prevBtn" style="visibility: hidden;">← Back</button>
-          <button type="button" class="btn btn-primary" id="nextBtn">Next Step →</button>
+          <div style="display: flex; gap: 10px;">
+            <button type="button" class="btn btn-secondary" id="btnLivePreview">👁️ Live Preview</button>
+            <button type="button" class="btn btn-primary" id="nextBtn">Next Step →</button>
+          </div>
         </div>
 
       </form>
@@ -260,6 +267,55 @@
       </div>
     </div>
   </div>
+
+  <!-- Live Capsule Preview Modal -->
+  <div class="modal-overlay" id="previewModal">
+    <div class="modal-content" style="max-width: 540px; border: 1px solid var(--accent-primary);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--accent-primary);">👁️ Recipient Live Preview</h3>
+        <button type="button" class="btn btn-secondary" style="padding: 4px 10px;" onclick="closeModal('previewModal')">✕</button>
+      </div>
+
+      <div style="background: rgba(0,0,0,0.5); border: 1px dashed var(--border-rim-light); border-radius: var(--radius-md); padding: 20px;">
+        <div style="font-size: 0.8rem; font-weight: 700; color: var(--accent-primary); text-transform: uppercase; margin-bottom: 6px;">
+          🔒 Locked Capsule Preview
+        </div>
+        <h2 id="prevCapsuleTitle" style="font-size: 1.4rem; font-weight: 700; margin-bottom: 6px;">Untitled Capsule</h2>
+        <div id="prevCapsuleMeta" style="font-size: 0.85rem; color: var(--label-secondary); margin-bottom: 14px;">Creator: Alex</div>
+
+        <div style="background: rgba(255,255,255,0.05); padding: 14px; border-radius: 10px; margin-bottom: 14px;">
+          <div style="font-size: 0.8rem; color: var(--label-tertiary);">UNLOCK TIMESTAMP</div>
+          <div id="prevCapsuleDate" style="font-family: var(--font-mono); font-weight: 700; color: var(--accent-primary); margin-top: 2px;">--</div>
+        </div>
+
+        <div id="prevTeasersSummary" style="font-size: 0.85rem; color: var(--label-secondary);">
+          Teaser Milestones: 0 configured
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Vaults History Drawer Modal -->
+  <div class="modal-overlay" id="myVaultsModal">
+    <div class="modal-content" style="max-width: 600px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="font-size: 1.3rem; font-weight: 700; color: var(--accent-primary);">📜 My Vaults History</h3>
+        <button type="button" class="btn btn-secondary" style="padding: 4px 10px;" onclick="closeModal('myVaultsModal')">✕</button>
+      </div>
+
+      <div id="myVaultsList" style="display: flex; flex-direction: column; gap: 12px; max-height: 380px; overflow-y: auto; padding-right: 4px;">
+        <p style="color: var(--label-secondary);">No time capsules saved on this device yet.</p>
+      </div>
+
+      <div style="display: flex; justify-content: justify-between; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border-rim-subtle);">
+        <button type="button" class="btn btn-secondary" style="font-size: 0.8rem; color: #ef4444;" onclick="clearVaultHistory()">Purge Local History</button>
+        <button type="button" class="btn btn-primary" onclick="closeModal('myVaultsModal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" style="position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 10000; display: flex; flex-direction: column; gap: 8px; pointer-events: none;"></div>
 
   <script src="/js/apple-physics.js"></script>
   <script src="/js/app.js"></script>

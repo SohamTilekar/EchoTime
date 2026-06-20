@@ -456,7 +456,24 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
 
+        // Save created capsule to local storage history
+        try {
+          const history = JSON.parse(localStorage.getItem('echotime_capsules') || '[]');
+          history.unshift({
+            id: result.capsuleId,
+            title: document.getElementById('title').value || 'Untitled Capsule',
+            unlockDate: document.getElementById('unlockDate').value,
+            createdDate: new Date().toISOString(),
+            recipientLink: result.recipientLink,
+            creatorLink: result.creatorLink
+          });
+          localStorage.setItem('echotime_capsules', JSON.stringify(history.slice(0, 20)));
+        } catch (e) {
+          console.warn('Could not save to localStorage:', e);
+        }
+
         document.getElementById('successModal').classList.add('show');
+        showToast('🎉 Time Capsule Sealed & Scheduled!');
       } else {
         alert('Error: ' + (result.error || 'Failed to create capsule.'));
         submitBtn.disabled = false;
@@ -468,12 +485,158 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // --- Audition Ambient Soundscape Preview (Web Audio API) ---
+  const btnAudition = document.getElementById('btnAuditionSoundscape');
+  if (btnAudition) {
+    let auditionCtx = null;
+    let auditionOsc = null;
+
+    btnAudition.addEventListener('click', () => {
+      const type = document.getElementById('soundscape').value;
+      if (type === 'none') {
+        showToast('🔇 No soundscape selected');
+        return;
+      }
+
+      if (auditionOsc) {
+        try { auditionOsc.stop(); } catch (_) {}
+        auditionOsc = null;
+        btnAudition.textContent = '▶️ Audition';
+        return;
+      }
+
+      try {
+        auditionCtx = new (window.AudioContext || window.webkitAudioContext)();
+        auditionOsc = auditionCtx.createOscillator();
+        const gain = auditionCtx.createGain();
+
+        if (type === 'starlight') {
+          auditionOsc.type = 'sine';
+          auditionOsc.frequency.setValueAtTime(432, auditionCtx.currentTime);
+        } else if (type === 'piano') {
+          auditionOsc.type = 'triangle';
+          auditionOsc.frequency.setValueAtTime(329.63, auditionCtx.currentTime);
+        } else {
+          auditionOsc.type = 'sine';
+          auditionOsc.frequency.setValueAtTime(220, auditionCtx.currentTime);
+        }
+
+        gain.gain.setValueAtTime(0.15, auditionCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, auditionCtx.currentTime + 3);
+
+        auditionOsc.connect(gain);
+        gain.connect(auditionCtx.destination);
+
+        auditionOsc.start();
+        btnAudition.textContent = '⏹️ Playing...';
+        showToast(`🎵 Auditioning "${type}" soundscape`);
+
+        setTimeout(() => {
+          btnAudition.textContent = '▶️ Audition';
+          auditionOsc = null;
+        }, 3000);
+      } catch (err) {
+        console.error('Audio audition error:', err);
+      }
+    });
+  }
+
+  // --- Live Preview Modal Handler ---
+  const btnLivePreview = document.getElementById('btnLivePreview');
+  if (btnLivePreview) {
+    btnLivePreview.addEventListener('click', () => {
+      const title = document.getElementById('title').value.trim() || 'Untitled Time Capsule';
+      const sender = document.getElementById('senderName').value.trim() || 'Anonymous';
+      const unlockDate = document.getElementById('unlockDate').value;
+      const isAnon = document.getElementById('foreverAnonymous').checked;
+
+      document.getElementById('prevCapsuleTitle').textContent = title;
+      document.getElementById('prevCapsuleMeta').textContent = `Creator: ${isAnon ? '🕵️ Anonymous' : sender}`;
+      document.getElementById('prevCapsuleDate').textContent = unlockDate ? new Date(unlockDate).toLocaleString() : 'Not Set';
+      document.getElementById('prevTeasersSummary').textContent = `Teaser Milestones: ${teaserNodes.length} configured | Predictions: ${predictionsList.length}`;
+
+      document.getElementById('previewModal').classList.add('show');
+    });
+  }
+
+  // --- My Vaults Drawer Modal Handler ---
+  const btnMyVaults = document.getElementById('btnMyVaults');
+  if (btnMyVaults) {
+    btnMyVaults.addEventListener('click', () => {
+      renderMyVaultsList();
+      document.getElementById('myVaultsModal').classList.add('show');
+    });
+  }
 });
+
+// Toast Notification Helper
+function showToast(message) {
+  const container = document.getElementById('toastContainer');
+  if (!container) return;
+
+  const toast = document.createElement('div');
+  toast.style.cssText = 'background: rgba(18, 22, 38, 0.95); color: #fff; border: 1px solid var(--accent-primary); padding: 10px 18px; border-radius: 30px; font-size: 0.9rem; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.5); backdrop-filter: blur(10px); transition: all 0.3s ease; pointer-events: auto;';
+  toast.textContent = message;
+
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(10px)';
+    setTimeout(() => toast.remove(), 300);
+  }, 2500);
+}
 
 function copyInput(id) {
   const el = document.getElementById(id);
   if (!el) return;
   el.select();
   navigator.clipboard.writeText(el.value);
-  alert('Link copied to clipboard!');
+  showToast('📋 Link copied to clipboard!');
+}
+
+function closeModal(modalId) {
+  const m = document.getElementById(modalId);
+  if (m) m.classList.remove('show');
+}
+
+function renderMyVaultsList() {
+  const container = document.getElementById('myVaultsList');
+  if (!container) return;
+
+  try {
+    const history = JSON.parse(localStorage.getItem('echotime_capsules') || '[]');
+    if (history.length === 0) {
+      container.innerHTML = `<p style="color: var(--label-secondary);">No time capsules saved on this device yet.</p>`;
+      return;
+    }
+
+    let html = '';
+    history.forEach(item => {
+      html += `
+        <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-rim-light); border-radius: 12px; padding: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span style="font-weight: 700; color: #fff; font-size: 0.95rem;">${item.title}</span>
+            <span style="font-size: 0.75rem; color: var(--accent-primary); font-family: var(--font-mono);">Unlocks ${new Date(item.unlockDate).toLocaleDateString()}</span>
+          </div>
+          <div style="display: flex; gap: 8px; margin-top: 10px;">
+            <a href="${item.recipientLink}" target="_blank" class="btn btn-secondary" style="font-size: 0.75rem; padding: 4px 10px; flex: 1; text-align: center;">🔗 Recipient View</a>
+            <a href="${item.creatorLink}" target="_blank" class="btn btn-primary" style="font-size: 0.75rem; padding: 4px 10px; flex: 1; text-align: center;">⚙️ Creator Hub</a>
+          </div>
+        </div>
+      `;
+    });
+
+    container.innerHTML = html;
+  } catch (e) {
+    container.innerHTML = `<p style="color: #ef4444;">Error loading saved vaults.</p>`;
+  }
+}
+
+function clearVaultHistory() {
+  if (confirm('Purge local capsule history from this browser?')) {
+    localStorage.removeItem('echotime_capsules');
+    renderMyVaultsList();
+    showToast('Local history cleared.');
+  }
 }
