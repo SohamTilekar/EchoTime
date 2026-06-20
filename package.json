@@ -12,7 +12,8 @@
     "docker:build": "docker build -t echotime:latest .",
     "docker:run": "docker run -d -p 3000:3000 --name echotime-app echotime:latest",
     "docker:compose": "docker-compose up -d --build",
-    "docker:compose:down": "docker-compose down"
+    "docker:compose:down": "docker-compose down",
+    "docs:serve": "npx docsify-cli serve docs"
   },
   "keywords": [
     "digital-time-capsule",
