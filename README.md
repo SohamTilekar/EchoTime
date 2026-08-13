@@ -8,7 +8,7 @@
 [![Docker Publish](https://github.com/echotime/EchoTime/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/echotime/EchoTime/actions/workflows/docker-publish.yml)
 [![GitHub Pages Docs](https://github.com/echotime/EchoTime/actions/workflows/deploy-docs.yml/badge.svg)](https://github.com/echotime/EchoTime/actions/workflows/deploy-docs.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](LICENSE)
-[![Node Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](package.json)
+[![Node Version](https://img.shields.io/badge/node-%3E%3D22.0.0-brightgreen.svg)](package.json)
 [![Docker Supported](https://img.shields.io/badge/docker-ready-blue.svg)](Dockerfile)
 
 **[📖 Documentation Portal](https://echotime.github.io/EchoTime/)** | **[🐳 Docker Hub / GHCR](https://github.com/echotime/EchoTime/pkgs/container/echotime)** | **[✨ Report Feature](https://github.com/echotime/EchoTime/issues/new?template=feature_request.yml)**
